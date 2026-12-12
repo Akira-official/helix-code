@@ -1,0 +1,18 @@
+{
+  "name": "helix-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Helix desktop shell.",
+  "main": "src/main.js",
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs",
+    "stage": "node scripts/stage.mjs",
+    "start": "electron .",
+    "dist": "node scripts/stage.mjs && electron-builder --config electron-builder.yml --win --publish never",
+    "dist:dir": "node scripts/stage.mjs && electron-builder --config electron-builder.yml --win --dir --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

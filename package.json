@@ -1,0 +1,46 @@
+{
+  "name": "helix-code-harness",
+  "private": true,
+  "author": "Rudranshu Ray Chandra (Vyoma Group)",
+  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Helix — a premium, multi-model AI coding harness with browser review, memory, voice and MCP.",
+  "workspaces": [
+    "server",
+    "web",
+    "desktop"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c yellow,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace web",
+    "build": "npm run build --workspace web && npm run build --workspace server",
+    "start": "node server/dist/index.js",
+    "test": "npm run test --workspace server",
+    "test:tools": "npm run test:tools --workspace server",
+    "test:live": "npm run test:live --workspace server",
+    "test:ui": "npm run test:ui --workspace server",
+    "test:voice": "npm run test:voice --workspace server",
+    "review:self": "npm run review:self --workspace server",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace web",
+    "test:wire": "npm run test:wire --workspace server",
+    "test:small": "npm run test:small --workspace server",
+    "test:preview": "npm run test:preview --workspace server",
+    "test:routing": "npm run test:routing --workspace server",
+    "test:resilience": "npm run test:resilience --workspace server",
+    "dist": "npm run build && npm run dist --workspace desktop",
+    "dist:dir": "npm run build && npm run dist:dir --workspace desktop",
+    "desktop": "npm run build && npm run start --workspace desktop",
+    "icon": "npm run icon --workspace desktop"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
+  }
+}

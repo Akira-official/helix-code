@@ -1,0 +1,41 @@
+{
+  "name": "server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx test/agent.e2e.ts && tsx test/resilience.e2e.ts && tsx test/tools.e2e.ts && tsx test/small-model.e2e.ts",
+    "review:self": "tsx test/review-self.ts",
+    "shot": "tsx test/shot.ts",
+    "test:live": "tsx test/live-model.e2e.ts",
+    "test:voice": "tsx test/voice.e2e.ts",
+    "test:tools": "tsx test/tools.e2e.ts",
+    "test:ui": "tsx test/build-ui.e2e.ts",
+    "test:wire": "tsx test/wire.e2e.ts",
+    "test:small": "tsx test/small-model.e2e.ts",
+    "test:preview": "tsx test/preview.e2e.ts",
+    "test:routing": "tsx test/routing.e2e.ts",
+    "test:resilience": "tsx test/resilience.e2e.ts",
+    "snap": "tsx test/snap.ts",
+    "drive": "tsx test/drive.ts"
+  },
+  "dependencies": {
+    "diff": "^7.0.0",
+    "dotenv": "^16.4.7",
+    "fast-glob": "^3.3.3",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/diff": "^6.0.0",
+    "@types/node": "^22.10.5",
+    "@types/ws": "^8.5.13",
+    "playwright": "^1.62.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

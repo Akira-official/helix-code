@@ -1,0 +1,11 @@
+node_modules
+dist
+.helix/
+.env
+*.log
+last-ui-test.html
+scratch-*
+
+*.tsbuildinfo
+desktop/stage/
+desktop/release/

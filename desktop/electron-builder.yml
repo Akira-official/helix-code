@@ -1,0 +1,44 @@
+appId: dev.helix.harness
+productName: Helix
+copyright: Helix
+
+# The staged tree is already exactly what should ship: built server, built web
+# client, the shell, and production dependencies resolved by npm.
+directories:
+  app: stage
+  buildResources: build
+  output: release
+
+# Playwright shells out to a driver script and reads files from disk, neither of
+# which works from inside an archive, so it stays unpacked beside the asar.
+asar: true
+asarUnpack:
+  - node_modules/playwright/**
+  - node_modules/playwright-core/**
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: Helix-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Helix
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  # An engine still holding a port would survive the upgrade and fight the new
+  # one for it.
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+
+# Nothing is signed: this is a local developer tool, and an unsigned build that
+# says so is more honest than one pretending to a certificate it does not have.
+forceCodeSigning: false
