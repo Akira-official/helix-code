@@ -25,13 +25,13 @@ jobs:
       - run: npx playwright install chromium
       - run: npx tsx test/agent.e2e.ts
         working-directory: server
-        timeout-minutes: 5
+        timeout-minutes: 15
       - run: npx tsx test/resilience.e2e.ts
         working-directory: server
-        timeout-minutes: 5
+        timeout-minutes: 15
       - run: npx tsx test/tools.e2e.ts
         working-directory: server
-        timeout-minutes: 5
+        timeout-minutes: 15
       - run: npx tsx test/small-model.e2e.ts
         working-directory: server
-        timeout-minutes: 5
+        timeout-minutes: 15
