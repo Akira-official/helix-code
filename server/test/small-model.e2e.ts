@@ -214,5 +214,9 @@ try {
 console.log(`\n  repairs: ${repaired.length ? repaired.map((r) => r.replace(/^\[fixed: |\]$/g, "")).join(" · ") : "none"}`);
 console.log(failures ? `\n${failures} failing check(s)\n` : "\nAll checks passed.\n");
 
+// An open browser keeps the process alive after the last check.
+const { closeAllBrowsers } = await import("../src/browser/session.js");
+closeAllBrowsers();
+
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exitCode = failures ? 1 : 0;

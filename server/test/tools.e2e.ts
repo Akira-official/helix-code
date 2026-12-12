@@ -728,6 +728,10 @@ console.log("\nHelix tool suite\n");
   console.log(`\n  ${exercised.size} of ${BUILTIN_TOOLS.length} tools exercised directly`);
 }
 
+// An open browser keeps the process alive after the last check.
+const { closeAllBrowsers } = await import("../src/browser/session.js");
+closeAllBrowsers();
+
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(failures ? `\n${failures} failing check(s)\n` : "\nAll checks passed.\n");
 process.exitCode = failures ? 1 : 0;
